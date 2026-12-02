@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -9,14 +9,18 @@ export const metadata: Metadata = {
   },
 }
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
+// Self-hosted (latin subset, variable weight, SIL OFL 1.1 — see ./fonts) so dev and
+// build never need to reach Google Fonts; blocked networks used to break every page.
+const jakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin-wght-normal.woff2',
+  weight: '200 800',
   variable: '--font-jakarta',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono-latin-wght-normal.woff2',
+  weight: '100 800',
   variable: '--font-jetbrains-mono',
   display: 'swap',
 })
