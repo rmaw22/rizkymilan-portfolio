@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { ThemeToggle } from '@/components/layout/ThemeToggle'
 
 const mockSetTheme = vi.fn()
@@ -16,9 +16,7 @@ describe('ThemeToggle', () => {
   it('renders the toggle button', () => {
     render(<ThemeToggle />)
     // After mount, button should be visible
-    const btn = screen.queryByRole('button', { name: /switch to dark mode/i })
-    // May be null before mount; just check something is rendered
-    expect(document.body).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /switch to dark mode/i })).toBeInTheDocument()
   })
 
   it('renders placeholder before mount', () => {

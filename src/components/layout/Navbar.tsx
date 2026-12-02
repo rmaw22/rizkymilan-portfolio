@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ThemeToggle } from './ThemeToggle'
+import type { Personal } from '@/data/personal'
 
 const navLinks = [
   { href: '#about', label: 'About' },
@@ -20,7 +21,7 @@ const sectionIds = navLinks.filter((l) => l.href.startsWith('#')).map((l) => l.h
 const ctaClass =
   'items-center justify-center text-sm font-medium rounded-lg bg-[var(--accent)] text-[var(--accent-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]'
 
-export function Navbar({ personal }: { personal: any }) {
+export function Navbar({ personal }: { personal: Pick<Personal, 'shortName' | 'resumeUrl'> }) {
   const pathname = usePathname()
   const isPlayground = pathname === '/playground'
 

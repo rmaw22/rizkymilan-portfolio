@@ -1,6 +1,7 @@
 import { CinematicHero } from '@/components/ui/cinematic-landing-hero'
+import type { Personal } from '@/data/personal'
 
-export function Hero({ personal }: { personal: any }) {
+export function Hero({ personal }: { personal: Personal }) {
   return (
     <section id="hero" aria-label="Hero — Introduction">
       <CinematicHero
@@ -10,7 +11,7 @@ export function Hero({ personal }: { personal: any }) {
         cardHeading="Observability, built from scratch."
         cardDescription={
           <span className="text-blue-100/70 text-sm md:text-base lg:text-lg font-normal leading-relaxed">
-            <strong className="text-white font-semibold">Ukirama</strong> SRE infrastructure tracking via Prometheus and Grafana, keeping monolithic and microservice instances highly available.
+            At <strong className="text-white font-semibold">Ukirama</strong>, I built ORION: infrastructure tracking via Prometheus and Grafana that kept monolithic and microservice instances highly available.
           </span>
         }
         metricValue={100}

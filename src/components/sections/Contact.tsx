@@ -3,8 +3,9 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Section } from '@/components/ui/Section'
 import { getSocialLinks } from '@/components/ui/social'
+import type { Personal } from '@/data/personal'
 
-export function Contact({ personal }: { personal: any }) {
+export function Contact({ personal }: { personal: Personal }) {
   const contactLinks = getSocialLinks(personal)
 
   return (

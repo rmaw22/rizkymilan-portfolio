@@ -192,7 +192,7 @@ export function CinematicHero({
   tagline1 = "Building Systems,",
   tagline2 = "Ensuring Reliability.",
   cardHeading = "Scale, redefined.",
-  cardDescription = <><span className="text-white font-semibold">Ukirama</span> SRE infrastructure tracking via Prometheus and Grafana, keeping monolithic and microservice instances highly available.</>,
+  cardDescription = <>At <span className="text-white font-semibold">Ukirama</span>, I built ORION: infrastructure tracking via Prometheus and Grafana that kept monolithic and microservice instances highly available.</>,
   metricValue = 100,
   metricLabel = "Uptime Percentage",
   yearsExperience = 4,

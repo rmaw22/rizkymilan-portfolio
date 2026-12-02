@@ -28,11 +28,20 @@ export const journey: JourneyItem[] = [
   },
   {
     year: '2023',
-    period: 'Oct 2023 - Present',
+    period: 'Oct 2023 - Jul 2026',
     role: 'Software Engineer',
     company: 'Ukirama',
     description:
       'Developed features for Ukirama ERP (Ruby on Rails, PostgreSQL, GCP). Built Go microservices for heavy processing, led Next.js frontend modernization, and acted as an SRE managing cloud servers and deployment automation.',
     highlight: 'Ruby on Rails, Go, Next.js, GCP, SRE',
+  },
+  {
+    year: '2026',
+    period: 'Jul 2026 - Present',
+    role: 'Software Engineer',
+    company: 'PT Indocyber Global Tech (iglo) — outsourced to Bank Rakyat Indonesia',
+    description:
+      'Full-stack development of the Digital Trade and Bank Guarantee portal platforms for a national bank, working in a regulated trade-finance environment.',
+    highlight: 'Full-stack, Trade Finance, Banking',
   },
 ]
