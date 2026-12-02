@@ -2,7 +2,7 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Section } from '@/components/ui/Section'
 import { Card } from '@/components/ui/Card'
-import type { SkillLevel } from '@/data/skills'
+import type { SkillCategory, SkillLevel } from '@/data/skills'
 
 const levelLabel: Record<SkillLevel, string> = {
   expert: 'Expert',
@@ -54,7 +54,7 @@ const CategoryIcons: Record<string, React.FC<{ size?: number }>> = {
 
 const levels: SkillLevel[] = ['expert', 'proficient', 'familiar']
 
-export function Skills({ skillCategories }: { skillCategories: any[] }) {
+export function Skills({ skillCategories }: { skillCategories: SkillCategory[] }) {
   return (
     <Section id="skills" label="Skills and competencies">
       <AnimatedSection>
@@ -100,8 +100,8 @@ export function Skills({ skillCategories }: { skillCategories: any[] }) {
                 </div>
 
                 <ul className="flex flex-wrap gap-2 list-none" aria-label={`${category.label} technologies`}>
-                  {category.skills.map((skill: any) => {
-                    const style = levelStyle[skill.level as SkillLevel]
+                  {category.skills.map((skill) => {
+                    const style = levelStyle[skill.level]
                     return (
                       <li
                         key={skill.name}

@@ -28,11 +28,10 @@ export function QuizGame({ quiz, onClose }: Props) {
 
   useEffect(() => {
     if (phase !== 'playing') return
-    if (timeLeft <= 0) {
-      endQuiz([...answers, selected])
-      return
-    }
-    const t = setTimeout(() => setTimeLeft(t => t - 1), 1000)
+    const t = setTimeout(() => {
+      setTimeLeft((s) => s - 1)
+      if (timeLeft <= 1) endQuiz([...answers, selected])
+    }, 1000)
     return () => clearTimeout(t)
   }, [phase, timeLeft, answers, selected, endQuiz])
 

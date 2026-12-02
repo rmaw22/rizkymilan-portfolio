@@ -2,16 +2,14 @@
 
 import { useTheme } from 'next-themes'
 import { Sun, Moon, Monitor } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
+
+const noopSubscribe = () => () => {}
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  // Prevent hydration mismatch — only render icon after mount
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  // Prevent hydration mismatch — false on the server, true once hydrated on the client
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false)
 
   const cycleTheme = () => {
     if (theme === 'light') setTheme('dark')

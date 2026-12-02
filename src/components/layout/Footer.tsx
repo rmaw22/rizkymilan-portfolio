@@ -1,6 +1,7 @@
 import { getSocialLinks } from '@/components/ui/social'
+import type { Personal } from '@/data/personal'
 
-export function Footer({ personal }: { personal: any }) {
+export function Footer({ personal }: { personal: Personal }) {
   const socialLinks = getSocialLinks(personal)
   const currentYear = new Date().getFullYear()
 

@@ -2,8 +2,10 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Section } from '@/components/ui/Section'
 import { Card } from '@/components/ui/Card'
+import type { Personal } from '@/data/personal'
+import type { JourneyItem } from '@/data/journey'
 
-export function About({ personal, journey }: { personal: any, journey: any[] }) {
+export function About({ personal, journey }: { personal: Personal; journey: JourneyItem[] }) {
   return (
     <Section id="about" label={`About ${personal.shortName}`} tone="muted">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">

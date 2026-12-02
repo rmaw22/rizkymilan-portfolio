@@ -2,6 +2,8 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { Navbar } from '@/components/layout/Navbar'
 
+const fixture = { shortName: 'RM', resumeUrl: 'mailto:me@example.com' }
+
 // Mock next-themes
 vi.mock('next-themes', () => ({
   useTheme: vi.fn(() => ({ theme: 'light', setTheme: vi.fn() })),
@@ -22,13 +24,13 @@ vi.mock('framer-motion', async () => {
 
 describe('Navbar', () => {
   it('renders the navigation element', () => {
-    render(<Navbar personal={{ shortName: 'RM', name: 'R', role: 'SE' }} />)
+    render(<Navbar personal={fixture} />)
     expect(screen.getByRole('banner')).toBeInTheDocument()
     expect(screen.getByRole('navigation')).toBeInTheDocument()
   })
 
   it('renders all navigation links', () => {
-    render(<Navbar personal={{ shortName: 'RM', name: 'R', role: 'SE' }} />)
+    render(<Navbar personal={fixture} />)
     // Desktop links (may have duplicates in mobile — get all)
     const aboutLinks = screen.getAllByRole('link', { name: /about/i })
     expect(aboutLinks.length).toBeGreaterThanOrEqual(1)
@@ -44,19 +46,19 @@ describe('Navbar', () => {
   })
 
   it('renders the request-CV link', () => {
-    render(<Navbar personal={{ shortName: 'RM', name: 'R', role: 'SE', resumeUrl: 'mailto:me@example.com' }} />)
+    render(<Navbar personal={{ shortName: 'RM', resumeUrl: 'mailto:me@example.com' }} />)
     const resumeBtn = screen.getByRole('link', { name: /request cv/i })
     expect(resumeBtn).toHaveAttribute('href', 'mailto:me@example.com')
   })
 
   it('renders mobile menu toggle button', () => {
-    render(<Navbar personal={{ shortName: 'RM', name: 'R', role: 'SE' }} />)
+    render(<Navbar personal={fixture} />)
     const toggleBtn = document.getElementById('mobile-menu-toggle')
     expect(toggleBtn).toBeInTheDocument()
   })
 
   it('toggles mobile menu on click', () => {
-    render(<Navbar personal={{ shortName: 'RM', name: 'R', role: 'SE' }} />)
+    render(<Navbar personal={fixture} />)
     const toggleBtn = document.getElementById('mobile-menu-toggle')!
     expect(toggleBtn.getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(toggleBtn)
@@ -66,7 +68,7 @@ describe('Navbar', () => {
   })
 
   it('has correct nav link hrefs', () => {
-    render(<Navbar personal={{ shortName: 'RM', name: 'R', role: 'SE' }} />)
+    render(<Navbar personal={fixture} />)
     const links = screen.getAllByRole('link').filter(
       (el) => el.getAttribute('href')?.startsWith('#')
     )
