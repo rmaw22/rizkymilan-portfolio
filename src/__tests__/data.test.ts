@@ -116,8 +116,9 @@ describe('projects data', () => {
     }
   })
 
-  it('has ORION and USphere projects', () => {
+  it('has Tuckfill, ORION and USphere projects', () => {
     const ids = projects.map((p) => p.id)
+    expect(ids).toContain('tuckfill')
     expect(ids).toContain('orion')
     expect(ids).toContain('usphere')
   })
@@ -158,8 +159,14 @@ describe('journey data', () => {
     expect(parseInt(last.year)).toBeGreaterThanOrEqual(2021)
   })
 
-  it('Ukirama is the most recent entry', () => {
+  it('Indocyber is the most recent entry', () => {
     const last = journey[journey.length - 1]
-    expect(last.company).toContain('Ukirama')
+    expect(last.company).toContain('Indocyber')
+    expect(last.period).toContain('Present')
+  })
+
+  it('journey is in chronological order', () => {
+    const years = journey.map((j) => parseInt(j.year))
+    expect(years).toEqual([...years].sort((a, b) => a - b))
   })
 })

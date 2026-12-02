@@ -16,17 +16,63 @@ export interface Project {
     value: string
   }[]
   diagramUrl?: string
+  url?: string
+  /** Shown as a carousel; the card then spans the full grid width. */
+  screenshots?: { src: string; alt: string }[]
+  /** Personal projects show the full STAR breakdown instead of the "on request" lock. */
+  starPublic?: boolean
   featured: boolean
 }
 
 export const projects: Project[] = [
+  {
+    id: 'tuckfill',
+    title: 'Tuckfill',
+    subtitle: 'Browser Extension for Saving and Filling Form Text',
+    description:
+      'A Chrome, Firefox and Safari extension that saves the text you keep typing into forms and fills it from a small button inside the field. Everything is encrypted and stored on your own computer.',
+    period: 'Oct 2026 – Present',
+    situation:
+      'Testers and everyday users retype the same emails, credentials, and addresses into forms all day, and the usual places to keep them are either insecure or send data to a server.',
+    task:
+      'Build a small, fast extension that keeps entries in an encrypted local vault, works across the three major browser engines, and is simple enough for non-technical users.',
+    action: [
+      'Built a Manifest V3 extension with Preact and TypeScript that makes no network requests and runs without a server',
+      'Designed the local vault: PBKDF2 key derivation with AES-GCM encryption, unlocked by PIN or Touch ID / Windows Hello (WebAuthn PRF)',
+      'Ported the extension to Chromium, Firefox, and Safari, and enforced a 55 KB gzipped size budget in the build',
+      'Ran a UX review with five testers, then fixed the findings (lock behavior, backup reminders, contrast, field positioning)',
+      'Packaged and shipped the beta through GitHub releases, Firefox signing, and a Chrome Web Store submission',
+    ],
+    result: [
+      'Public beta 0.6.1-beta.1 released for Chrome, Firefox, and Safari',
+      'Firefox build signed and approved; Chrome Web Store version submitted for review',
+      'Test suite of roughly 250 tests keeps the encryption and fill logic covered',
+    ],
+    techStack: ['Preact', 'TypeScript', 'WebExtensions (MV3)', 'WebCrypto', 'WebAuthn', 'Vitest'],
+    impact: [
+      { label: 'Status', value: 'Public Beta' },
+      { label: 'Browsers', value: '3' },
+      { label: 'Network Requests', value: 'None' },
+      { label: 'Size', value: '55 KB' },
+    ],
+    url: 'https://rmaw22.github.io/tuckfill-docs/',
+    screenshots: [
+      { src: '/projects/tuckfill/screenshot-1.webp', alt: 'Tuckfill picker open under a Corporate ID field on a sign-in form' },
+      { src: '/projects/tuckfill/screenshot-2.webp', alt: 'Filling an email field in two clicks from the in-field Tuckfill button' },
+      { src: '/projects/tuckfill/screenshot-3.webp', alt: 'One set filling three sign-in fields at once, with an Undo toast' },
+      { src: '/projects/tuckfill/screenshot-4.webp', alt: 'Tuckfill popup listing encrypted entries stored on the computer' },
+      { src: '/projects/tuckfill/screenshot-5.webp', alt: 'Tuckfill popup with the per-site switch and the Get started checklist' },
+    ],
+    starPublic: true,
+    featured: true,
+  },
   {
     id: 'ukirama-erp',
     title: 'Ukirama ERP',
     subtitle: 'Core Platform & Architecture',
     description:
       'Enterprise resource planning system designed to streamline business processes. Led multiple high-impact technical initiatives across infrastructure, backend, and frontend.',
-    period: '2024 – Present',
+    period: '2024 – Jul 2026',
     situation:
       'The legacy ERP required modernization to handle scale, including rewriting critical bottlenecks and decoupling tightly coupled monoliths.',
     task:
@@ -48,7 +94,7 @@ export const projects: Project[] = [
       { label: 'Role', value: 'Full Stack' },
       { label: 'Architecture', value: 'Monolith' },
       { label: 'Platform', value: 'DigitalOcean' },
-      { label: 'Status', value: 'Ongoing' },
+      { label: 'Status', value: 'Delivered' },
     ],
     featured: true,
   },
@@ -58,7 +104,7 @@ export const projects: Project[] = [
     subtitle: 'Corporate Profile Rewrite',
     description:
       'Migration of the official corporate website from a legacy monolithic stack to a modern, serverless SSG architecture.',
-    period: '2024 – Present',
+    period: '2024 – Jul 2026',
     situation:
       'The company\'s main digital presence was running on older rails infrastructure that was becoming harder to maintain and overkill for a content-focused landing site.',
     task:
